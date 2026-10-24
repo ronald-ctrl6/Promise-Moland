@@ -29,10 +29,13 @@ public class GridManager : MonoBehaviour
             for (int x = 0; x < width; x++)
             {
                 TileBase tile = dirtTile;
-                float r = Random.value;
+
+                // Valor de número aleatorio para crear tiles aleatorios
+                float r = Random.value; 
                 if (r < 0.05f) tile = gemRockTile;
                 else if (r < 0.15f) tile = hardRockTile;
 
+                // Se van creando filas de tiles conforme se va bajando
                 groundMap.SetTile(new Vector3Int(x, y, 0), tile);
             }
         }
@@ -52,4 +55,17 @@ public class GridManager : MonoBehaviour
     {
         groundMap.SetTile(cell, null);
     }
+
+    // Límites del área de prueba.
+    public int Width => width;
+    public bool InBounds(Vector3Int cell)
+    {
+        return cell.x >= 0 && cell.x < width && cell.y <= 0 && cell.y > -height;
+    }
+
+    public bool IsHardRock(Vector3Int cell)
+    {
+        return groundMap.GetTile(cell) == hardRockTile;
+    }
+
 }

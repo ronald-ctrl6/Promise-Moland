@@ -1,16 +1,77 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private GridManager grid;
-    [SerializeField] private Vector3Int startCell = new Vector3Int(7, 0, 0);
+    [SerializeField] private Vector3Int startCell = new Vector3Int(7, 0, 0); // Celda de inicio
+
+    [Header("Tiempos (segundos)")]
+    [SerializeField] private float moveTime = 0.12f;
+    [SerializeField] private float digTime = 0.15f;
+    [SerializeField] private float hardRockMultiplier = 2f; // placeholder: la roca dura tarda el doble
 
     public Vector3Int CurrentCell { get; private set; }
+    private bool busy;
 
     private void Start()
     {
         CurrentCell = startCell;
-        grid.ClearCell(startCell); // túnel inicial donde aparece Richard
+        grid.ClearCell(startCell);
         transform.position = grid.CellToWorldCenter(CurrentCell);
+    }
+
+    private void Update()
+    {
+        if (busy) return;
+
+        Vector3Int dir = ReadDirection();
+        if (dir == Vector3Int.zero) return;
+
+        StartCoroutine(TryMove(dir));
+    }
+
+    private Vector3Int ReadDirection()
+    {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        // Un solo eje a la vez; si pulsas ambos gana el horizontal
+        if (h != 0) return new Vector3Int((int)Mathf.Sign(h), 0, 0);
+        if (v != 0) return new Vector3Int(0, (int)Mathf.Sign(v), 0);
+        return Vector3Int.zero;
+    }
+
+    private IEnumerator TryMove(Vector3Int dir)
+    {
+        Vector3Int target = CurrentCell + dir;
+        if (!grid.InBounds(target)) yield break;
+
+        busy = true;
+
+        if (grid.HasBlock(target))
+        {
+            float wait = grid.IsHardRock(target) ? digTime * hardRockMultiplier : digTime;
+            yield return new WaitForSeconds(wait);
+            grid.ClearCell(target);
+        }
+
+        yield return MoveTo(grid.CellToWorldCenter(target));
+        CurrentCell = target;
+        busy = false;
+    }
+
+    private IEnumerator MoveTo(Vector3 end)
+    {
+        Vector3 start = transform.position;
+        float elapsed = 0f;
+
+        while (elapsed < moveTime)
+        {
+            elapsed += Time.deltaTime;
+            transform.position = Vector3.Lerp(start, end, elapsed / moveTime);
+            yield return null;
+        }
+        transform.position = end;
     }
 }
