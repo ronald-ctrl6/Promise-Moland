@@ -41,3 +41,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 3497814135
+    locked: 0
+  - name: Ground
+    uniqueID: 4201627509
+    locked: 0
+  - name: Entities
+    uniqueID: 1951700727
+    locked: 0
