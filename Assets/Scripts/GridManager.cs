@@ -9,36 +9,109 @@ public class GridManager : MonoBehaviour
     [SerializeField] private TileBase hardRockTile;
     [SerializeField] private TileBase gemRockTile;
 
-    [Header("Área de prueba")]
+    [Header("Mapa infinito")]
     [SerializeField] private int width = 14;
-    [SerializeField] private int height = 20;
+    [SerializeField] private int lookaheadRows = 24;  // filas generadas bajo Richard
+    [SerializeField] private int keepAboveRows = 24;  // filas conservadas sobre él
+    [SerializeField] private int safeRows = 3;        // superficie: solo tierra
+
+    [Header("Semilla")]
+    [SerializeField] private bool randomSeed = true;
+    [SerializeField] private int seed = 12345;
+
+    [Header("Generación de Cuevas (ruido Perlin)")]
+    [SerializeField] private float caveScale = 0.15f;
+    [SerializeField, Range(0f, 1f)] private float caveThreshold = 0.70f;
+
+    [Header("Dificultad")]
+    [SerializeField] private float gemChance = 0.05f;
+    [SerializeField] private float hardRockChanceStart = 0.05f;
+    [SerializeField] private float hardRockChanceEnd = 0.40f;
+    [SerializeField] private int rampDepth = 100; // metros hasta llegar al máximo
+
+    private float noiseOffsetX, noiseOffsetY;
+    private int nextRow;     // próxima profundidad por generar
+    private int oldestRow;   // profundidad más alta que todavía existe
 
     public Tilemap Ground => groundMap;
+    public int Width => width;
 
     // Awake y no Start: así el mapa existe antes de que cualquier Start() lo consulte
     private void Awake()
     {
-        FillTestArea();
+        if (randomSeed) seed = Random.Range(0, 100000);
+        Debug.Log($"Semilla del mapa: {seed}");
+
+        var rng = new System.Random(seed);
+        noiseOffsetX = rng.Next(0, 10000);
+        noiseOffsetY = rng.Next(0, 10000);
+
+        UpdateStreaming(0);   // genera las filas iniciales
     }
 
-    private void FillTestArea()
+    // PlayerController lo llama al terminar cada movimiento
+    public void OnPlayerMoved(Vector3Int cell)
     {
-        // La profundidad crece hacia abajo, o sea Y negativa
-        for (int y = 0; y > -height; y--)
+        UpdateStreaming(-cell.y);
+    }
+
+    private void UpdateStreaming(int depth)
+    {
+        // Generar hacia abajo, una fila a la vez
+        while (nextRow <= depth + lookaheadRows)
+            GenerateRow(nextRow++);
+
+        // Borrar lo que quedó muy arriba, una fila a la vez
+        while (oldestRow < depth - keepAboveRows)
+            ClearRow(oldestRow++);
+    }
+
+    private void GenerateRow(int depth)
+    {
+        int y = -depth;
+
+        // Cada fila tiene su propio generador: el resultado no depende
+        // del orden ni de cuántas filas se generaron antes
+        var rng = new System.Random((seed * 73856093) ^ (depth * 19349663));
+
+        float depth01 = Mathf.Clamp01((float)depth / rampDepth);
+        float hardChance = Mathf.Lerp(hardRockChanceStart,
+                                      hardRockChanceEnd, depth01);
+
+        var tiles = new TileBase[width];
+        for (int x = 0; x < width; x++)
         {
-            for (int x = 0; x < width; x++)
+            TileBase tile = null;                 // null = aire
+
+            if (depth < safeRows)
             {
-                TileBase tile = dirtTile;
-
-                // Valor de número aleatorio para crear tiles aleatorios
-                float r = Random.value; 
-                if (r < 0.05f) tile = gemRockTile;
-                else if (r < 0.15f) tile = hardRockTile;
-
-                // Se van creando filas de tiles conforme se va bajando
-                groundMap.SetTile(new Vector3Int(x, y, 0), tile);
+                tile = dirtTile;
             }
+            else if (!IsCave(x, depth))
+            {
+                float r = (float)rng.NextDouble();
+                if (r < gemChance) tile = gemRockTile;
+                else if (r < gemChance + hardChance) tile = hardRockTile;
+                else tile = dirtTile;
+            }
+
+            tiles[x] = tile;
         }
+
+        groundMap.SetTilesBlock(new BoundsInt(0, y, 0, width, 1, 1), tiles);
+    }
+
+    private void ClearRow(int depth)
+    {
+        groundMap.SetTilesBlock(new BoundsInt(0, -depth, 0, width, 1, 1),
+                                new TileBase[width]);   // todo null = borrar
+    }
+
+    private bool IsCave(int x, int depth)
+    {
+        float n = Mathf.PerlinNoise((x + noiseOffsetX) * caveScale,
+                                    (depth + noiseOffsetY) * caveScale);
+        return n > caveThreshold;
     }
 
     public Vector3 CellToWorldCenter(Vector3Int cell)
@@ -56,16 +129,19 @@ public class GridManager : MonoBehaviour
         groundMap.SetTile(cell, null);
     }
 
-    // Límites del área de prueba.
-    public int Width => width;
     public bool InBounds(Vector3Int cell)
     {
-        return cell.x >= 0 && cell.x < width && cell.y <= 0 && cell.y > -height;
+        return cell.x >= 0 && cell.x < width
+            && cell.y <= 0 && -cell.y >= oldestRow;
     }
 
-    public bool IsHardRock(Vector3Int cell)
+    public BlockType GetBlockType(Vector3Int cell)
     {
-        return groundMap.GetTile(cell) == hardRockTile;
+        TileBase t = groundMap.GetTile(cell);
+        if (t == null) return BlockType.None;
+        if (t == hardRockTile) return BlockType.HardRock;
+        if (t == gemRockTile) return BlockType.GemRock;
+        return BlockType.Dirt;
     }
 
 }

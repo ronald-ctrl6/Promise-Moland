@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance.State != GameState.Playing) return;
         if (busy) return;
 
         Vector3Int dir = ReadDirection();
@@ -47,17 +48,30 @@ public class PlayerController : MonoBehaviour
         Vector3Int target = CurrentCell + dir;
         if (!grid.InBounds(target)) yield break;
 
+        GameManager gm = GameManager.Instance;
         busy = true;
 
-        if (grid.HasBlock(target))
+        BlockType type = grid.GetBlockType(target);
+        if (type != BlockType.None)
         {
-            float wait = grid.IsHardRock(target) ? digTime * hardRockMultiplier : digTime;
+            float wait = (type == BlockType.HardRock) ? digTime * hardRockMultiplier : digTime;
             yield return new WaitForSeconds(wait);
+
+            // La energía pudo agotarse mientras picaba
+            if (gm.State != GameState.Playing) { busy = false; yield break; }
+
+            gm.SpendEnergy(type == BlockType.HardRock ? gm.HardRockCost : gm.DirtCost);
+            if (type == BlockType.GemRock) gm.AddGem();
+
             grid.ClearCell(target);
         }
 
+        gm.SpendEnergy(gm.MoveCost);
         yield return MoveTo(grid.CellToWorldCenter(target));
+
         CurrentCell = target;
+        gm.ReportDepth(-CurrentCell.y);
+        grid.OnPlayerMoved(CurrentCell);
         busy = false;
     }
 
