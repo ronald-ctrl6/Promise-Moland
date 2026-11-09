@@ -72,6 +72,15 @@ public class PlayerController : MonoBehaviour
         CurrentCell = target;
         gm.ReportDepth(-CurrentCell.y);
         grid.OnPlayerMoved(CurrentCell);
+
+        Chest chest = grid.TakeChestAt(CurrentCell);
+        if (chest != null)
+        {
+            gm.AddEnergy(chest.EnergyAmount);
+            gm.Heal(chest.HealAmount);
+            Destroy(chest.gameObject);
+        }
+
         busy = false;
     }
 

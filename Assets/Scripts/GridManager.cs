@@ -1,3 +1,4 @@
+using System.Collections.Generic;   // Dictionary
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -29,10 +30,16 @@ public class GridManager : MonoBehaviour
     [SerializeField] private float hardRockChanceEnd = 0.40f;
     [SerializeField] private int rampDepth = 100; // metros hasta llegar al máximo
 
+    [Header("Cofres")]
+    [SerializeField] private Chest chestPrefab;
+    [SerializeField] private Transform chestParent;       // opcional, solo para ordenar
+    [SerializeField, Range(0f, 0.2f)] private float chestChance = 0.03f;
+
     private float noiseOffsetX, noiseOffsetY;
     private int nextRow;     // próxima profundidad por generar
     private int oldestRow;   // profundidad más alta que todavía existe
-
+    private readonly Dictionary<Vector3Int, Chest> 
+        chests = new Dictionary<Vector3Int, Chest>();
     public Tilemap Ground => groundMap;
     public int Width => width;
 
@@ -70,8 +77,6 @@ public class GridManager : MonoBehaviour
     {
         int y = -depth;
 
-        // Cada fila tiene su propio generador: el resultado no depende
-        // del orden ni de cuántas filas se generaron antes
         var rng = new System.Random((seed * 73856093) ^ (depth * 19349663));
 
         float depth01 = Mathf.Clamp01((float)depth / rampDepth);
@@ -81,13 +86,18 @@ public class GridManager : MonoBehaviour
         var tiles = new TileBase[width];
         for (int x = 0; x < width; x++)
         {
-            TileBase tile = null;                 // null = aire
+            TileBase tile = null;                     // null = aire
 
             if (depth < safeRows)
             {
                 tile = dirtTile;
             }
-            else if (!IsCave(x, depth))
+            else if (IsCave(x, depth))
+            {
+                // Celda de aire: puede tener un cofre
+                if ((float)rng.NextDouble() < chestChance) SpawnChest(x, y);
+            }
+            else
             {
                 float r = (float)rng.NextDouble();
                 if (r < gemChance) tile = gemRockTile;
@@ -104,7 +114,17 @@ public class GridManager : MonoBehaviour
     private void ClearRow(int depth)
     {
         groundMap.SetTilesBlock(new BoundsInt(0, -depth, 0, width, 1, 1),
-                                new TileBase[width]);   // todo null = borrar
+                                new TileBase[width]);
+
+        for (int x = 0; x < width; x++)
+        {
+            var cell = new Vector3Int(x, -depth, 0);
+            if (chests.TryGetValue(cell, out Chest c))
+            {
+                Destroy(c.gameObject);
+                chests.Remove(cell);
+            }
+        }
     }
 
     private bool IsCave(int x, int depth)
@@ -143,5 +163,21 @@ public class GridManager : MonoBehaviour
         if (t == gemRockTile) return BlockType.GemRock;
         return BlockType.Dirt;
     }
+    private void SpawnChest(int x, int y)
+    {
+        if (chestPrefab == null) return;
 
+        var cell = new Vector3Int(x, y, 0);
+        Vector3 pos = groundMap.GetCellCenterWorld(cell);
+        chests[cell] = Instantiate(chestPrefab, pos, Quaternion.identity, chestParent);
+    }
+
+    // Devuelve el cofre de esa celda (y lo quita del registro), o null si no hay
+    public Chest TakeChestAt(Vector3Int cell)
+    {
+        if (!chests.TryGetValue(cell, out Chest chest)) return null;
+
+        chests.Remove(cell);
+        return chest;
+    }
 }
