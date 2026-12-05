@@ -19,6 +19,7 @@ public class GridManager : MonoBehaviour
     [Header("Semilla")]
     [SerializeField] private bool randomSeed = true;
     [SerializeField] private int seed = 12345;
+    private float noiseOffsetX, noiseOffsetY;
 
     [Header("Generación de Cuevas (ruido Perlin)")]
     [SerializeField] private float caveScale = 0.15f;
@@ -35,7 +36,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] private Transform chestParent;       // opcional, solo para ordenar
     [SerializeField, Range(0f, 0.2f)] private float chestChance = 0.03f;
 
-    private float noiseOffsetX, noiseOffsetY;
+    
     private int nextRow;     // próxima profundidad por generar
     private int oldestRow;   // profundidad más alta que todavía existe
     private readonly Dictionary<Vector3Int, Chest> 
@@ -43,50 +44,74 @@ public class GridManager : MonoBehaviour
     public Tilemap Ground => groundMap;
     public int Width => width;
 
-    // Awake y no Start: así el mapa existe antes de que cualquier Start() lo consulte
+
+    // ==========================
+    // GENERACION DE ALEATORIEDAD
+    // ==========================
+
+    // Awake: Generacion del mapa antes de que cualquier Start() lo consulte
+
     private void Awake()
     {
-        if (randomSeed) seed = Random.Range(0, 100000);
-        Debug.Log($"Semilla del mapa: {seed}");
+        if (randomSeed)
+        { 
+            seed = Random.Range(0, 100000); // Generacion de un numero aleatorio del 0 al 100 000
+        }
 
-        var rng = new System.Random(seed);
+        var rng = new System.Random(seed); // Valor rng asociado a la semilla
+
         noiseOffsetX = rng.Next(0, 10000);
         noiseOffsetY = rng.Next(0, 10000);
 
         UpdateStreaming(0);   // genera las filas iniciales
     }
 
-    // PlayerController lo llama al terminar cada movimiento
-    public void OnPlayerMoved(Vector3Int cell)
-    {
-        UpdateStreaming(-cell.y);
-    }
+    // =================================================
+    // Funcion que se llama cuando el personaje se mueve
+    // =================================================
+    public void OnPlayerMoved(Vector3Int cell) { UpdateStreaming(-cell.y); }
 
+    // =============================================
+    // Funcion de actualizar filas: Borrar o generar
+    // =============================================
     private void UpdateStreaming(int depth)
     {
         // Generar hacia abajo, una fila a la vez
         while (nextRow <= depth + lookaheadRows)
+        {
             GenerateRow(nextRow++);
+        }
 
-        // Borrar lo que quedó muy arriba, una fila a la vez
+        // Optimizacion: Borrar lo que quedó muy arriba, una fila a la vez
         while (oldestRow < depth - keepAboveRows)
+        {
             ClearRow(oldestRow++);
+        }
     }
 
+    // ========================
+    // Funcion de generar filas
+    // ========================
+    // Se genera una fila completa de ancho 'width' (cantidad de celdas) a la profundidad de 'depth'.
+    // Decide que hay en cada celda y coloca el Tile en el Tilemap con una llamada.
     private void GenerateRow(int depth)
     {
         int y = -depth;
 
-        var rng = new System.Random((seed * 73856093) ^ (depth * 19349663));
+        // Valor rng propio de cada fila.
+        // Los números primos grandes dispersa los valores para que haya baja probabilidad de filas consecutivas casi iguales.
+        var rng = new System.Random( (seed * 73856093) ^ (depth * 19349663) ); 
 
-        float depth01 = Mathf.Clamp01((float)depth / rampDepth);
-        float hardChance = Mathf.Lerp(hardRockChanceStart,
-                                      hardRockChanceEnd, depth01);
 
+        // Probabilidad de roca dura según la profundidad
+        float depth01 = Mathf.Clamp01((float)depth / rampDepth); // Limitar entre 0 y 1
+        float hardChance = Mathf.Lerp(hardRockChanceStart, hardRockChanceEnd, depth01); // Chance de
+
+        // Arreglo de la fila para ubicar las celdas
         var tiles = new TileBase[width];
         for (int x = 0; x < width; x++)
         {
-            TileBase tile = null;                     // null = aire
+            TileBase tile = null; // null = aire
 
             if (depth < safeRows)
             {
@@ -95,7 +120,10 @@ public class GridManager : MonoBehaviour
             else if (IsCave(x, depth))
             {
                 // Celda de aire: puede tener un cofre
-                if ((float)rng.NextDouble() < chestChance) SpawnChest(x, y);
+                if ((float)rng.NextDouble() < chestChance) 
+                { 
+                    SpawnChest(x, y); 
+                }
             }
             else
             {
@@ -111,6 +139,10 @@ public class GridManager : MonoBehaviour
         groundMap.SetTilesBlock(new BoundsInt(0, y, 0, width, 1, 1), tiles);
     }
 
+
+    // =============================
+    // Funcion para limpiar una fila
+    // =============================
     private void ClearRow(int depth)
     {
         groundMap.SetTilesBlock(new BoundsInt(0, -depth, 0, width, 1, 1),
