@@ -23,6 +23,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (sprite != null)
+            sprite.enabled = !GameManager.Instance.IsInvulnerable || Time.time % 0.2f < 0.1f;
+
         if (GameManager.Instance.State != GameState.Playing) return;
         if (busy) return;
 
@@ -96,5 +99,12 @@ public class PlayerController : MonoBehaviour
             yield return null;
         }
         transform.position = end;
+    }
+
+    // Parpadeo del sprite despyés de recibir daño
+    private SpriteRenderer sprite;
+    private void Awake()
+    {
+        sprite = GetComponent<SpriteRenderer>();
     }
 }

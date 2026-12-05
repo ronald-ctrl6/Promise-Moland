@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
 
     [Header("Energía")]
     [SerializeField] private float maxEnergy = 100f;
-    [SerializeField] private float drainPerSecond = 1f;
 
     [Header("Costos de energía")]
     [SerializeField] private float dirtCost = 1f;
@@ -22,6 +21,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Vida")]
     [SerializeField] private int maxHealth = 5;
+    [SerializeField] private float invulnerableSeconds = 1.2f;
 
     public GameState State { get; private set; } = GameState.Playing;
     public float Energy { get; private set; }
@@ -33,6 +33,8 @@ public class GameManager : MonoBehaviour
     public float DirtCost => dirtCost;
     public float HardRockCost => hardRockCost;
     public float MoveCost => moveCost;
+    private float invulnerableUntil;
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
 
     private GUIStyle style;
 
@@ -49,10 +51,7 @@ public class GameManager : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.R))
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            return;
         }
-
-        SpendEnergy(drainPerSecond * Time.deltaTime);
     }
 
     // Método de consumo de energía
@@ -84,9 +83,12 @@ public class GameManager : MonoBehaviour
     public void TakeDamage(int amount)
     {
         if (State != GameState.Playing) return;
+        if (IsInvulnerable) return;                 // acaba de recibir un golpe
 
         Health = Mathf.Max(0, Health - amount);
+
         if (Health <= 0) State = GameState.GameOver;
+        else invulnerableUntil = Time.time + invulnerableSeconds;
     }
 
     // Método para curarse
@@ -109,12 +111,16 @@ public class GameManager : MonoBehaviour
             style.normal.textColor = Color.white;
         }
 
-        GUI.Label(new Rect(20, 20, 600, 40), $"Energía: {Energy:0} / {maxEnergy:0}", style);
-        GUI.Label(new Rect(20, 60, 600, 40), $"Vida: {Health} / {maxHealth}", style);
-        GUI.Label(new Rect(20, 60, 600, 40), $"Profundidad: {MaxDepth} m", style);
-        GUI.Label(new Rect(20, 100, 600, 40), $"Puntos: {Score}", style);
+        GUI.Label(new Rect(20, 20, 600, 40),
+                  $"Energía: {Energy:0} / {maxEnergy:0}", style);
+        GUI.Label(new Rect(20, 60, 600, 40),
+                  $"Vida: {Health} / {maxHealth}", style);
+        GUI.Label(new Rect(20, 100, 600, 40),
+                  $"Profundidad: {MaxDepth} m", style);
+        GUI.Label(new Rect(20, 140, 600, 40), $"Puntos: {Score}", style);
 
         if (State == GameState.GameOver)
-            GUI.Label(new Rect(20, 160, 800, 40), "DERROTA - pulsa R para reiniciar", style);
+            GUI.Label(new Rect(20, 200, 800, 40),
+                      "DERROTA - pulsa R para reiniciar", style);
     }
 }

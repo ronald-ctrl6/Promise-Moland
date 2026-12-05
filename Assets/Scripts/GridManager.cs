@@ -36,7 +36,14 @@ public class GridManager : MonoBehaviour
     [SerializeField] private Transform chestParent;       // opcional, solo para ordenar
     [SerializeField, Range(0f, 0.2f)] private float chestChance = 0.03f;
 
-    
+    [Header("Serpientes")]
+    [SerializeField] private Snake snakePrefab;
+    [SerializeField] private Transform snakeParent;       // opcional, solo para ordenar
+    [SerializeField] private PlayerController player;
+    [SerializeField, Range(0f, 0.3f)] private float snakeChanceStart = 0.04f;
+    [SerializeField, Range(0f, 0.3f)] private float snakeChanceEnd = 0.15f;
+    [SerializeField] private int snakeMinDepth = 8;
+
     private int nextRow;     // próxima profundidad por generar
     private int oldestRow;   // profundidad más alta que todavía existe
     private readonly Dictionary<Vector3Int, Chest> 
@@ -98,20 +105,16 @@ public class GridManager : MonoBehaviour
     {
         int y = -depth;
 
-        // Valor rng propio de cada fila.
-        // Los números primos grandes dispersa los valores para que haya baja probabilidad de filas consecutivas casi iguales.
-        var rng = new System.Random( (seed * 73856093) ^ (depth * 19349663) ); 
+        var rng = new System.Random((seed * 73856093) ^ (depth * 19349663));
 
+        float depth01 = Mathf.Clamp01((float)depth / rampDepth);
+        float hardChance = Mathf.Lerp(hardRockChanceStart, hardRockChanceEnd, depth01);
+        float snakeChance = Mathf.Lerp(snakeChanceStart, snakeChanceEnd, depth01);
 
-        // Probabilidad de roca dura según la profundidad
-        float depth01 = Mathf.Clamp01((float)depth / rampDepth); // Limitar entre 0 y 1
-        float hardChance = Mathf.Lerp(hardRockChanceStart, hardRockChanceEnd, depth01); // Chance de
-
-        // Arreglo de la fila para ubicar las celdas
         var tiles = new TileBase[width];
         for (int x = 0; x < width; x++)
         {
-            TileBase tile = null; // null = aire
+            TileBase tile = null;                     // null = aire
 
             if (depth < safeRows)
             {
@@ -119,11 +122,12 @@ public class GridManager : MonoBehaviour
             }
             else if (IsCave(x, depth))
             {
-                // Celda de aire: puede tener un cofre
-                if ((float)rng.NextDouble() < chestChance) 
-                { 
-                    SpawnChest(x, y); 
-                }
+                // Celda de aire: un solo número decide si hay cofre, serpiente o nada
+                float c = (float)rng.NextDouble();
+
+                if (c < chestChance) SpawnChest(x, y);
+                else if (depth >= snakeMinDepth && c < chestChance + snakeChance)
+                    SpawnSnake(x, y, depth01);
             }
             else
             {
@@ -211,5 +215,27 @@ public class GridManager : MonoBehaviour
 
         chests.Remove(cell);
         return chest;
+    }
+
+    private void SpawnSnake(int x, int y, float depth01)
+    {
+        if (snakePrefab == null) return;
+
+        if (player == null)
+        {
+            Debug.LogWarning("GridManager: asigna el campo Player para que existan serpientes.");
+            return;
+        }
+
+        var cell = new Vector3Int(x, y, 0);
+        Vector3 pos = groundMap.GetCellCenterWorld(cell);
+        Snake s = Instantiate(snakePrefab, pos, Quaternion.identity, snakeParent);
+        s.Init(this, player, cell, depth01);
+    }
+
+    // ¿Se puede caminar por esta celda? Dentro de los límites, ya generada y sin bloque
+    public bool IsOpen(Vector3Int cell)
+    {
+        return InBounds(cell) && -cell.y < nextRow && !groundMap.HasTile(cell);
     }
 }
