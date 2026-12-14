@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
+
+[RequireComponent(typeof(DirectionalSprite), typeof(Animator))]
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private GridManager grid;
@@ -13,6 +15,13 @@ public class PlayerController : MonoBehaviour
 
     public Vector3Int CurrentCell { get; private set; }
     private bool busy;
+
+    private SpriteRenderer sprite;
+    private DirectionalSprite visual;
+    private Animator anim;
+
+    private static readonly int WalkingHash = Animator.StringToHash("Walking");
+    private static readonly int DiggingHash = Animator.StringToHash("Digging");
 
     private void Start()
     {
@@ -30,7 +39,11 @@ public class PlayerController : MonoBehaviour
         if (busy) return;
 
         Vector3Int dir = ReadDirection();
-        if (dir == Vector3Int.zero) return;
+        if (dir == Vector3Int.zero) 
+        {
+            anim.SetBool(WalkingHash, false);
+            return; 
+        }
 
         StartCoroutine(TryMove(dir));
     }
@@ -48,6 +61,8 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator TryMove(Vector3Int dir)
     {
+        visual.Face(dir);
+
         Vector3Int target = CurrentCell + dir;
         if (!grid.InBounds(target)) yield break;
 
@@ -58,7 +73,10 @@ public class PlayerController : MonoBehaviour
         if (type != BlockType.None)
         {
             float wait = (type == BlockType.HardRock) ? digTime * hardRockMultiplier : digTime;
+
+            anim.SetBool(DiggingHash, true);
             yield return new WaitForSeconds(wait);
+            anim.SetBool(DiggingHash, false);
 
             // La energía pudo agotarse mientras picaba
             if (gm.State != GameState.Playing) { busy = false; yield break; }
@@ -68,9 +86,15 @@ public class PlayerController : MonoBehaviour
 
             grid.ClearCell(target);
         }
+        else
+        {
+            gm.ReportDepth(-target.y);
+        }
 
+        anim.SetBool(WalkingHash, true);
         gm.SpendEnergy(gm.MoveCost);
         yield return MoveTo(grid.CellToWorldCenter(target));
+
 
         CurrentCell = target;
         gm.ReportDepth(-CurrentCell.y);
@@ -102,9 +126,10 @@ public class PlayerController : MonoBehaviour
     }
 
     // Parpadeo del sprite despyés de recibir daño
-    private SpriteRenderer sprite;
     private void Awake()
     {
         sprite = GetComponent<SpriteRenderer>();
+        visual = GetComponent<DirectionalSprite>();
+        anim = GetComponent<Animator>();
     }
 }

@@ -122,12 +122,17 @@ public class GridManager : MonoBehaviour
             }
             else if (IsCave(x, depth))
             {
-                // Celda de aire: un solo número decide si hay cofre, serpiente o nada
                 float c = (float)rng.NextDouble();
 
-                if (c < chestChance) SpawnChest(x, y);
+                if (c < chestChance)
+                {
+                    // Solo si hay suelo justo debajo (la fila siguiente, depth + 1)
+                    if (IsSolid(x, depth + 1)) SpawnChest(x, y);
+                }
                 else if (depth >= snakeMinDepth && c < chestChance + snakeChance)
+                {
                     SpawnSnake(x, y, depth01);
+                }
             }
             else
             {
@@ -237,5 +242,10 @@ public class GridManager : MonoBehaviour
     public bool IsOpen(Vector3Int cell)
     {
         return InBounds(cell) && -cell.y < nextRow && !groundMap.HasTile(cell);
+    }
+
+    private bool IsSolid(int x, int depth)
+    {
+        return depth < safeRows || !IsCave(x, depth);
     }
 }

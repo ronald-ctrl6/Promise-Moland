@@ -1,0 +1,1171 @@
+fileFormatVersion: 2
+guid: 9ba2ab175f9293347b1a808f4b7b8b4b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: nature_environment_01_0
+  - first:
+      213: 21300002
+    second: nature_environment_01_1
+  - first:
+      213: 21300004
+    second: nature_environment_01_2
+  - first:
+      213: 21300006
+    second: nature_environment_01_3
+  - first:
+      213: 21300008
+    second: nature_environment_01_4
+  - first:
+      213: 21300010
+    second: nature_environment_01_5
+  - first:
+      213: 21300012
+    second: nature_environment_01_6
+  - first:
+      213: 21300014
+    second: nature_environment_01_7
+  - first:
+      213: 21300016
+    second: nature_environment_01_8
+  - first:
+      213: 21300018
+    second: nature_environment_01_9
+  - first:
+      213: 21300020
+    second: nature_environment_01_10
+  - first:
+      213: 21300022
+    second: nature_environment_01_11
+  - first:
+      213: 21300024
+    second: nature_environment_01_12
+  - first:
+      213: 21300026
+    second: nature_environment_01_13
+  - first:
+      213: 21300028
+    second: nature_environment_01_14
+  - first:
+      213: 21300030
+    second: nature_environment_01_15
+  - first:
+      213: 21300032
+    second: nature_environment_01_16
+  - first:
+      213: 21300034
+    second: nature_environment_01_17
+  - first:
+      213: 21300036
+    second: nature_environment_01_18
+  - first:
+      213: 21300038
+    second: nature_environment_01_19
+  - first:
+      213: 21300040
+    second: nature_environment_01_20
+  - first:
+      213: 21300042
+    second: nature_environment_01_21
+  - first:
+      213: 21300044
+    second: nature_environment_01_22
+  - first:
+      213: 21300046
+    second: nature_environment_01_23
+  - first:
+      213: 21300048
+    second: nature_environment_01_24
+  - first:
+      213: 21300050
+    second: nature_environment_01_25
+  - first:
+      213: 21300052
+    second: nature_environment_01_26
+  - first:
+      213: 21300054
+    second: nature_environment_01_27
+  - first:
+      213: 21300056
+    second: nature_environment_01_28
+  - first:
+      213: 21300058
+    second: nature_environment_01_29
+  - first:
+      213: 21300060
+    second: nature_environment_01_30
+  - first:
+      213: 21300062
+    second: nature_environment_01_31
+  - first:
+      213: 21300064
+    second: nature_environment_01_32
+  - first:
+      213: 21300066
+    second: nature_environment_01_33
+  - first:
+      213: 21300068
+    second: nature_environment_01_34
+  - first:
+      213: 21300070
+    second: nature_environment_01_35
+  - first:
+      213: 21300072
+    second: nature_environment_01_36
+  - first:
+      213: 21300074
+    second: nature_environment_01_37
+  - first:
+      213: 21300076
+    second: nature_environment_01_38
+  - first:
+      213: 21300078
+    second: nature_environment_01_39
+  - first:
+      213: 21300080
+    second: nature_environment_01_40
+  - first:
+      213: 21300082
+    second: nature_environment_01_41
+  - first:
+      213: 21300084
+    second: nature_environment_01_42
+  - first:
+      213: 21300086
+    second: nature_environment_01_43
+  - first:
+      213: 21300088
+    second: nature_environment_01_44
+  - first:
+      213: 21300090
+    second: nature_environment_01_45
+  - first:
+      213: 21300092
+    second: nature_environment_01_46
+  - first:
+      213: 21300094
+    second: nature_environment_01_47
+  - first:
+      213: 21300096
+    second: nature_environment_01_48
+  - first:
+      213: 21300098
+    second: nature_environment_01_49
+  - first:
+      213: 21300100
+    second: nature_environment_01_50
+  - first:
+      213: 21300102
+    second: nature_environment_01_51
+  - first:
+      213: 21300104
+    second: nature_environment_01_52
+  - first:
+      213: 21300106
+    second: nature_environment_01_53
+  - first:
+      213: 21300108
+    second: nature_environment_01_54
+  - first:
+      213: 21300110
+    second: nature_environment_01_55
+  - first:
+      213: 21300112
+    second: nature_environment_01_56
+  - first:
+      213: 21300114
+    second: nature_environment_01_57
+  - first:
+      213: 21300116
+    second: nature_environment_01_58
+  - first:
+      213: 21300118
+    second: nature_environment_01_59
+  - first:
+      213: 21300120
+    second: nature_environment_01_60
+  - first:
+      213: 21300122
+    second: nature_environment_01_61
+  - first:
+      213: 21300124
+    second: nature_environment_01_62
+  - first:
+      213: 21300126
+    second: nature_environment_01_63
+  - first:
+      213: 21300128
+    second: nature_environment_01_64
+  - first:
+      213: 21300130
+    second: nature_environment_01_65
+  - first:
+      213: 21300132
+    second: nature_environment_01_66
+  - first:
+      213: 21300134
+    second: nature_environment_01_67
+  - first:
+      213: 21300136
+    second: nature_environment_01_68
+  - first:
+      213: 21300138
+    second: nature_environment_01_69
+  - first:
+      213: 21300140
+    second: nature_environment_01_70
+  - first:
+      213: 21300142
+    second: nature_environment_01_71
+  - first:
+      213: 21300144
+    second: nature_environment_01_72
+  - first:
+      213: 21300146
+    second: nature_environment_01_73
+  - first:
+      213: 21300148
+    second: nature_environment_01_74
+  - first:
+      213: 21300150
+    second: nature_environment_01_75
+  - first:
+      213: 21300152
+    second: nature_environment_01_76
+  - first:
+      213: 21300154
+    second: nature_environment_01_77
+  - first:
+      213: 21300156
+    second: nature_environment_01_78
+  - first:
+      213: 21300158
+    second: nature_environment_01_79
+  - first:
+      213: 21300160
+    second: nature_environment_01_80
+  - first:
+      213: 21300162
+    second: nature_environment_01_81
+  - first:
+      213: 21300164
+    second: nature_environment_01_82
+  - first:
+      213: 21300166
+    second: nature_environment_01_83
+  - first:
+      213: 21300168
+    second: nature_environment_01_84
+  - first:
+      213: 21300170
+    second: nature_environment_01_85
+  - first:
+      213: 21300172
+    second: nature_environment_01_86
+  - first:
+      213: 21300174
+    second: nature_environment_01_87
+  - first:
+      213: 21300176
+    second: nature_environment_01_88
+  - first:
+      213: 21300178
+    second: nature_environment_01_89
+  - first:
+      213: 21300180
+    second: nature_environment_01_90
+  - first:
+      213: 21300182
+    second: nature_environment_01_91
+  - first:
+      213: 21300184
+    second: nature_environment_01_92
+  - first:
+      213: 21300186
+    second: nature_environment_01_93
+  - first:
+      213: 21300188
+    second: nature_environment_01_94
+  - first:
+      213: 21300190
+    second: nature_environment_01_95
+  - first:
+      213: 21300192
+    second: nature_environment_01_96
+  - first:
+      213: 21300194
+    second: nature_environment_01_97
+  - first:
+      213: 21300196
+    second: nature_environment_01_98
+  - first:
+      213: 21300198
+    second: nature_environment_01_99
+  - first:
+      213: 21300200
+    second: nature_environment_01_100
+  - first:
+      213: 21300202
+    second: nature_environment_01_101
+  - first:
+      213: 21300204
+    second: nature_environment_01_102
+  - first:
+      213: 21300206
+    second: nature_environment_01_103
+  - first:
+      213: 21300208
+    second: nature_environment_01_104
+  - first:
+      213: 21300210
+    second: nature_environment_01_105
+  - first:
+      213: 21300212
+    second: nature_environment_01_106
+  - first:
+      213: 21300214
+    second: nature_environment_01_107
+  - first:
+      213: 21300216
+    second: nature_environment_01_108
+  - first:
+      213: 21300218
+    second: nature_environment_01_109
+  - first:
+      213: 21300220
+    second: nature_environment_01_110
+  - first:
+      213: 21300222
+    second: nature_environment_01_111
+  - first:
+      213: 21300224
+    second: nature_environment_01_112
+  - first:
+      213: 21300226
+    second: nature_environment_01_113
+  - first:
+      213: 21300228
+    second: nature_environment_01_114
+  - first:
+      213: 21300230
+    second: nature_environment_01_115
+  - first:
+      213: 21300232
+    second: nature_environment_01_116
+  - first:
+      213: 21300234
+    second: nature_environment_01_117
+  - first:
+      213: 21300236
+    second: nature_environment_01_118
+  - first:
+      213: 21300238
+    second: nature_environment_01_119
+  - first:
+      213: 21300240
+    second: nature_environment_01_120
+  - first:
+      213: 21300242
+    second: nature_environment_01_121
+  - first:
+      213: 21300244
+    second: nature_environment_01_122
+  - first:
+      213: 21300246
+    second: nature_environment_01_123
+  - first:
+      213: 21300248
+    second: nature_environment_01_124
+  - first:
+      213: 21300250
+    second: nature_environment_01_125
+  - first:
+      213: 21300252
+    second: nature_environment_01_126
+  - first:
+      213: 21300254
+    second: nature_environment_01_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nature_environment_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84610da3554f5c948a65e39d025836f1
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57c374a9f7d3fa4087e2b8067ac55c7
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86e5352e9008cd741b85353b5df73886
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9ecc1b7119e2e54199d0f6fb4fd6224
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e9dd57441f1884fb2061986e218103
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4a78882cdf0bc4482d2480eedb75ab
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59546db03a2537744b0a5d6f40e5e4bb
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 901b7a00d3105634eac19a23f8500c44
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_8
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 608da2f7c2615cb48a0572af0d804df8
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4d6b6e58f6fd24488c29f861ae30f0
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d68ec53806f6734980e6ec4819ebc98
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_11
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c08143b989518d419796b2587f6d064
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcc660b79ddae64da95ec701823aa8c
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e09d6ad336dba2418c456e314256ca9
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed9c42048555e2418bfc6e3a1c3549b
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391cfec215fdf254092ed67a0e094c42
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_16
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488b9a994c6bf974f8db95e8a5aca42c
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_17
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947f8141473b1a647b487ced8dfa78a4
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bbba4ff6f14d5247af940fe882d99b7
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_19
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82cff9b6a188e0b46836579bc99f500c
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_20
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a41193c649128614ab1c7519ffe59fa9
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_21
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecc53c67d444eef40a61039b4c26310b
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa3a2f5a1ad968478f3bbcd9c5d9067
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_23
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a9a57b147ff54545a94754a5662f940
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391f1cf5e4292e049b635a1da75cebb2
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 860c7769906495e4a9d15b8308537361
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fdcb046bc6739244855034be637accd
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85398ae7113d01a49bd574e10c5b1203
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ebd5405077cb0146ba40e2fde7ac827
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_environment_01_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35a8b3cd1bb38634981526cff4cdd021
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ec6334e444c92774ab0a72678bb52ab6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      nature_environment_01_0: 21300000
+      nature_environment_01_1: 21300002
+      nature_environment_01_10: 21300020
+      nature_environment_01_11: 21300022
+      nature_environment_01_12: 21300024
+      nature_environment_01_13: 21300026
+      nature_environment_01_14: 21300028
+      nature_environment_01_15: 21300030
+      nature_environment_01_16: 21300032
+      nature_environment_01_17: 21300034
+      nature_environment_01_18: 21300036
+      nature_environment_01_19: 21300038
+      nature_environment_01_2: 21300004
+      nature_environment_01_20: 21300040
+      nature_environment_01_21: 21300042
+      nature_environment_01_22: 21300044
+      nature_environment_01_23: 21300046
+      nature_environment_01_24: 21300048
+      nature_environment_01_25: 21300050
+      nature_environment_01_26: 21300052
+      nature_environment_01_27: 21300054
+      nature_environment_01_28: 21300056
+      nature_environment_01_29: 21300058
+      nature_environment_01_3: 21300006
+      nature_environment_01_4: 21300008
+      nature_environment_01_5: 21300010
+      nature_environment_01_6: 21300012
+      nature_environment_01_7: 21300014
+      nature_environment_01_8: 21300016
+      nature_environment_01_9: 21300018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

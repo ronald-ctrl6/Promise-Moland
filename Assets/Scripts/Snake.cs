@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(DirectionalSprite), typeof(Animator))]
 public class Snake : MonoBehaviour
 {
     [Header("Movimiento")]
@@ -30,6 +31,10 @@ public class Snake : MonoBehaviour
     private Vector3Int dir;
     private float stepTime;
 
+    private DirectionalSprite visual;
+    private Animator anim;
+    private static readonly int WalkingHash = Animator.StringToHash("Walking");
+
     // GridManager lo llama justo después de crear la serpiente
     public void Init(GridManager g, PlayerController p, Vector3Int startCell, float difficulty01)
     {
@@ -54,6 +59,11 @@ public class Snake : MonoBehaviour
         if (delta.sqrMagnitude <= hitRadius * hitRadius)
             gm.TakeDamage(damage);
     }
+    private void Awake()
+    {
+        visual = GetComponent<DirectionalSprite>();
+        anim = GetComponent<Animator>();
+    }
 
     private IEnumerator Patrol()
     {
@@ -71,16 +81,20 @@ public class Snake : MonoBehaviour
 
             if (!active)
             {
+                anim.SetBool(WalkingHash, false);
                 yield return new WaitForSeconds(0.25f);
                 continue;
             }
 
             if (PickDirection())
             {
+                visual.Face(dir);
+                anim.SetBool(WalkingHash, true);
                 cell += dir;
                 yield return MoveTo(grid.CellToWorldCenter(cell));
             }
 
+            anim.SetBool(WalkingHash, false);
             yield return new WaitForSeconds(pauseTime);
         }
     }
@@ -96,13 +110,13 @@ public class Snake : MonoBehaviour
         options.Clear();
         foreach (Vector3Int d in Directions)
         {
-            if (d == back) continue;                  // sin media vuelta, si hay otra opción
+            if (d == back) continue;                        // sin media vuelta, si hay otra opción
             if (grid.IsOpen(cell + d)) options.Add(d);
         }
 
         if (options.Count == 0)
         {
-            if (!grid.IsOpen(cell + back)) return false;   // encerrada
+            if (!grid.IsOpen(cell + back)) return false;    // encerrada
             dir = back;                                     // callejón sin salida: da la vuelta
             return true;
         }
