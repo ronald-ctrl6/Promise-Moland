@@ -38,6 +38,9 @@ public class GameManager : MonoBehaviour
 
     private GUIStyle style;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource backgroundMusic;
+
     private void Awake()
     {
         Instance = this;
@@ -60,7 +63,7 @@ public class GameManager : MonoBehaviour
         if (State != GameState.Playing) return;
 
         Energy = Mathf.Max(0f, Energy - amount);
-        if (Energy <= 0f) State = GameState.GameOver;
+        if (Energy <= 0f) EndGame();
     }
 
     // Método para agregar energía
@@ -87,10 +90,32 @@ public class GameManager : MonoBehaviour
 
         Health = Mathf.Max(0, Health - amount);
 
-        if (Health <= 0) State = GameState.GameOver;
+        // Sonido al recibir daño
+        if (AudioManager.Instance != null && Health > 0)
+        {
+            AudioManager.Instance.PlaySound(
+                AudioManager.Instance.playerDamage, 0.6f);
+        }
+
+        if (Health <= 0) EndGame();
         else invulnerableUntil = Time.time + invulnerableSeconds;
     }
+    // Audio de derrota
+    private void EndGame()
+    {
+        if (State == GameState.GameOver) return;
 
+        State = GameState.GameOver;
+
+        if (backgroundMusic != null)
+            backgroundMusic.Stop();
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound(
+                AudioManager.Instance.gameOver, 0.8f);
+        }
+    }
     // Método para curarse
     public void Heal(int amount)
     {
