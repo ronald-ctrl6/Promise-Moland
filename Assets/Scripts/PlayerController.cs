@@ -67,6 +67,7 @@ public class PlayerController : MonoBehaviour
         if (!grid.InBounds(target)) yield break;
 
         GameManager gm = GameManager.Instance;
+        AudioManager audio = AudioManager.Instance;
         busy = true;
 
         BlockType type = grid.GetBlockType(target);
@@ -85,6 +86,18 @@ public class PlayerController : MonoBehaviour
             if (type == BlockType.GemRock) gm.AddGem();
 
             grid.ClearCell(target);
+            // Sonidos de excavación
+            if (audio != null && gm.State == GameState.Playing)
+            {
+                if (type == BlockType.Dirt)
+                    audio.PlaySound(audio.digDirt, 0.08f);
+
+                else if (type == BlockType.HardRock)
+                    audio.PlaySound(audio.breakRock);
+
+                else if (type == BlockType.GemRock)
+                    audio.PlaySound(audio.collectGem);
+            }
         }
         else
         {
@@ -93,6 +106,7 @@ public class PlayerController : MonoBehaviour
 
         anim.SetBool(WalkingHash, true);
         gm.SpendEnergy(gm.MoveCost);
+       
         yield return MoveTo(grid.CellToWorldCenter(target));
 
 
@@ -105,6 +119,9 @@ public class PlayerController : MonoBehaviour
         {
             gm.AddEnergy(chest.EnergyAmount);
             gm.Heal(chest.HealAmount);
+            // Sonido al recoger un cofre
+            if (audio != null && gm.State == GameState.Playing)
+                audio.PlaySound(audio.openChest);
             Destroy(chest.gameObject);
         }
 
